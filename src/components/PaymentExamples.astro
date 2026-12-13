@@ -1,0 +1,64 @@
+---
+import {copy} from '../site/index';
+import type {Locale} from '../site/model';
+
+interface Props { locale: Locale }
+const {locale} = Astro.props;
+const t = copy[locale];
+const labels = {
+  en: {
+    title: 'Illustration · no real funds',
+    online: ['Order total', 'Payment option', 'Approval', 'e-CNY (proposed)', 'Customer confirmation', 'Hold delivery until a verified receipt matches the order.'],
+    agent: ['Service', 'Limit per call', 'Quote', 'Data API', 'Over budget by ¥0.20. Pause and ask for human approval.'],
+  },
+  'zh-hans': {
+    title: '流程示例 · 不涉及真实资金',
+    online: ['订单金额', '拟用支付方式', '确认方式', '数字人民币', '顾客本人确认', '核对回执与订单，确认收款后再发货。'],
+    agent: ['采购服务', '单次授权上限', '本次报价', '数据查询 API', '超出预算 ¥0.20，暂停采购并转人工审批。'],
+  },
+  'zh-hant': {
+    title: '流程示例 · 不涉及真實資金',
+    online: ['訂單金額', '擬用支付方式', '確認方式', '數字人民幣', '顧客本人確認', '核對回執與訂單，確認收款後才發貨。'],
+    agent: ['採購服務', '每次授權上限', '本次報價', '數據查詢 API', '超出預算 ¥0.20，暫停採購並交由人手審批。'],
+  },
+}[locale];
+const examples = [
+  {name:t.ui.primary, text:labels.online, values:['¥128.00', labels.online[3],labels.online[4]]},
+  {name:t.ui.secondary, text:labels.agent, values:[labels.agent[3],'¥1.00','¥1.20']},
+];
+---
+<figure class="examples">
+  <figcaption>{labels.title}</figcaption>
+  {examples.map(({name,text,values},i) => (
+    <details name="payment-examples" open={i===0}>
+      <summary><span>0{i+1}</span>{name}</summary>
+      <dl>
+        {values.map((value,j)=><div><dt>{text[j]}</dt><dd>{value}</dd></div>)}
+      </dl>
+      <p>{text.at(-1)}</p>
+    </details>
+  ))}
+</figure>
+<style>
+  .examples { background:var(--ink);color:var(--paper);padding:clamp(20px,3vw,36px);min-width:0; }
+  figcaption { color:#d9ed9d;font:13px/1.6 var(--mono);margin-bottom:20px; }
+  details { border-top:1px solid #566853; }
+  summary { display:flex;align-items:center;gap:14px;padding:20px 0;cursor:pointer;font-size:19px;line-height:1.3;list-style:none; }
+  summary::-webkit-details-marker { display:none; }
+  summary span { color:#bdcda7;font:12px var(--mono); }
+  summary::after { content:'+';margin-left:auto;color:#d9ed9d; }
+  details[open] summary::after { content:'−'; }
+  summary:focus-visible { outline:2px solid #d9ed9d;outline-offset:3px; }
+  summary:hover { color:#d9ed9d; }
+  dl { margin:0;background:#ffffff08;padding:4px 16px; }
+  dl div { display:flex;justify-content:space-between;gap:12px;padding:12px 0;font-size:14px; }
+  dl div+div { border-top:1px solid #ffffff21; }
+  dt { color:#c4cfbe; }
+  dd { margin:0;text-align:right;font-variant-numeric:tabular-nums; }
+  p { color:#d9ed9d;font-size:14px;padding:16px 0 22px; }
+  @media (max-width:480px) {
+    summary { font-size:17px; }
+    dl { padding:4px 10px; }
+    dl div { font-size:13px; }
+  }
+</style>

@@ -1,6 +1,6 @@
 # airdb.hk
 
-AirDB Hong Kong’s multilingual company and research site: financial infrastructure for enterprises and AI agents, beginning with cross-border trade. English `/`, Simplified Chinese `/zh-hans/`, Traditional Chinese `/zh-hant/`.
+AirDB Hong Kong’s multilingual company and research site: digital fiat checkout, authorized AI agent purchases and cross-border trade payments. The homepage examples are static illustrations with no payment processing. English `/`, Simplified Chinese `/zh-hans/`, Traditional Chinese `/zh-hant/`.
 
 The static site contains eight page types in each language (24 content routes) and a standalone 404. Financial capabilities are **planned or exploratory**. There is no live payment, wallet, custody, exchange, settlement, SDK, API key or sandbox. x402 protocol research and proposed digital renminbi channel exploration are separate topics.
 

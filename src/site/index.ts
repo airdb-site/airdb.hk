@@ -84,9 +84,11 @@ export function validateCopy(value: Record<Locale, LocaleCopy>): void {
         }
       });
       if (id === "solutions") {
-        for (const caseId of ["trade", "agent"]) {
-          if (!p.sections.find(s => s.id === caseId)?.caseStudy)
+        for (const caseId of ["online", "agent", "trade"]) {
+          const item = p.sections.find(s => s.id === caseId);
+          if (!item?.caseStudy)
             missing(`${path}.${caseId}.caseStudy`);
+          text(item?.paragraphs[1], `${path}.${caseId}.result`);
         }
       }
     }

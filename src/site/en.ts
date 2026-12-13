@@ -13,8 +13,8 @@ const content = {
     "contact": "Talk to us",
     "skip": "Skip to content",
     "top": "Back to top",
-    "primary": "See the payment scenarios",
-    "secondary": "Discuss your workflow",
+    "primary": "Online checkout",
+    "secondary": "Agent payments",
     "notice": "Exploration & planning stage. This site does not process payments.",
     "legal": "Concept and capability showcase. No live wallet, custody, exchange or settlement service is provided here. No regulatory approval or official affiliation is implied.",
     "figureNote": "Illustrative architecture · no live settlement",
@@ -42,16 +42,16 @@ const content = {
   },
   "pages": {
     "home": {
-      "title": "Connect orders, payment approvals and reconciliation. — AirDB",
-      "description": "For cross-border trade platforms and Agent development teams. From Hong Kong, we are designing the workflow between a business request and a verified payment result — with digital renminbi channels and open payment protocols as integration research directions.",
-      "heading": "Connect orders, payment approvals and reconciliation.",
-      "intro": "For cross-border trade platforms and Agent development teams. From Hong Kong, we are designing the workflow between a business request and a verified payment result — with digital renminbi channels and open payment protocols as integration research directions.",
+      "title": "Digital fiat checkout and AI agent payments | AirDB Hong Kong",
+      "description": "AirDB Hong Kong is exploring digital renminbi (e-CNY) for online checkout and how AI agents could buy data or computing time within a budget you set.",
+      "heading": "Digital fiat checkout and AI agent payments",
+      "intro": "AirDB Hong Kong is exploring digital renminbi (e-CNY) for online checkout and how AI agents could buy data or computing time within a budget you set.",
       "sections": [
         {
           "id": "problem",
-          "title": "Hong Kong as the starting point. Cross-border workflows as the focus.",
+          "title": "Who approves the payment?",
           "paragraphs": [
-            "Our Hong Kong focus connects the needs of trade involving China with software built for global businesses. Digital renminbi channel research addresses the payment-rail layer; Agent authorization and x402 research address how software requests and approves a payment. We are exploring how these layers can work together, without assuming they are already connected."
+            "At checkout, a customer confirms the merchant and amount. An agent needs permission in advance, including the service, recipient, spending limit and expiry. We study e-CNY as a possible payment channel and x402 as a way to request payment for an API. No connection between them is assumed."
           ]
         },
         {
@@ -63,16 +63,16 @@ const content = {
         },
         {
           "id": "audience",
-          "title": "Built around real workflows",
+          "title": "Three ways to pay",
           "paragraphs": [
-            "For cross-border platforms and trade technology teams first. For Agent and paid-API developers next. Start with one workflow and a clearly defined owner."
+            "Compare who initiates each request, who can approve it and how to match a receipt to an order."
           ]
         },
         {
           "id": "closing",
-          "title": "Bring one workflow. Find the next practical step.",
+          "title": "What would you like to explore?",
           "paragraphs": [
-            "Describe your trade-payment process or Agent purchase use case. We will start by discussing the inputs, decision owner and result you need."
+            "Tell us how approval and reconciliation work in your business. Please leave out credentials and transaction records."
           ]
         }
       ]
@@ -106,11 +106,57 @@ const content = {
       ]
     },
     "solutions": {
-      "title": "Start with trade. Design for what comes next. — AirDB",
-      "description": "We begin with the work between an order, an approval and a reconciled payment. Agent procurement and paid APIs extend the same questions into software.",
-      "heading": "Start with trade. Design for what comes next.",
-      "intro": "We begin with the work between an order, an approval and a reconciled payment. Agent procurement and paid APIs extend the same questions into software.",
+      "title": "Online checkout, agent purchases and trade payments | AirDB Hong Kong",
+      "description": "Follow three proposed workflows from request to receipt, including when to stop and ask for review. No payment channel is connected.",
+      "heading": "Online checkout, agent purchases and trade payments",
+      "intro": "Follow three proposed workflows from request to receipt, including when to stop and ask for review. No payment channel is connected.",
       "sections": [
+        {
+          "id": "online",
+          "title": "Digital fiat checkout",
+          "paragraphs": [
+            "A customer chooses e-CNY for an online order. The merchant needs a confirmed result before shipping.",
+            "The order number, amount, channel reference and verified status are recorded together."
+          ],
+          "bullets": [
+            "The shop creates an order with a unique reference, amount and currency.",
+            "If a suitable channel becomes available, the customer could select e-CNY at checkout.",
+            "The customer reviews the merchant and amount and confirms in the provider’s payment interface.",
+            "The merchant checks the provider’s result against the order number, currency and amount.",
+            "Release the order only after a confirmed match. Reconcile the receipt with the merchant ledger."
+          ],
+          "caseStudy": {
+            "label": "Illustrative workflow · no real funds",
+            "stepsLabel": "Proposed workflow",
+            "resultLabel": "Expected output",
+            "exceptionLabel": "Exception handling",
+            "exception": "If a receipt is missing or the amount differs, hold fulfillment and check with the provider before asking for another payment.",
+            "cta": "Discuss online checkout"
+          }
+        },
+        {
+          "id": "agent",
+          "title": "AI agent payments for API calls",
+          "paragraphs": [
+            "An AI agent requests a paid data lookup. With a ¥1 limit per call, a ¥1.20 quote requires human approval. These amounts are illustrative.",
+            "A trace of the request, policy decision, payment result and delivered resource — or an explicit unresolved state."
+          ],
+          "bullets": [
+            "Input: an Agent requests a paid data resource; the service returns x402 payment requirements.",
+            "Evaluate: check the quoted asset, network, amount and recipient against an explicit mandate.",
+            "Authorize: allow only purchases within the budget and validity period; send exceptions to a person.",
+            "Execute: a compatible payment client submits authorization through its selected payment channel.",
+            "Record: associate the payment result and service response with the original request."
+          ],
+          "caseStudy": {
+            "label": "Illustrative workflow · no real funds",
+            "stepsLabel": "Proposed workflow",
+            "resultLabel": "Expected output",
+            "exceptionLabel": "Exception handling",
+            "exception": "An unapproved recipient or exceeded budget stops the automatic path. Unknown results are investigated before retrying.",
+            "cta": "Co-design an Agent payment flow"
+          }
+        },
         {
           "id": "trade",
           "title": "A supplier invoice, from order to reconciliation",
@@ -132,29 +178,6 @@ const content = {
             "exceptionLabel": "Exception handling",
             "exception": "If payment status is unknown, query the provider and send the case for review before issuing a new instruction.",
             "cta": "Discuss a trade-payment workflow"
-          }
-        },
-        {
-          "id": "agent",
-          "title": "An Agent buys a paid data response",
-          "paragraphs": [
-            "For Agent and paid-API teams: turn a service request into a budgeted purchase with an accountable authorization decision.",
-            "A trace of the request, policy decision, payment result and delivered resource — or an explicit unresolved state."
-          ],
-          "bullets": [
-            "Input: an Agent requests a paid data resource; the service returns x402 payment requirements.",
-            "Evaluate: check the quoted asset, network, amount and recipient against an explicit mandate.",
-            "Authorize: allow only purchases within the budget and validity period; send exceptions to a person.",
-            "Execute: a compatible payment client submits authorization through its selected payment channel.",
-            "Record: associate the payment result and service response with the original request."
-          ],
-          "caseStudy": {
-            "label": "Illustrative workflow · no real funds",
-            "stepsLabel": "Proposed workflow",
-            "resultLabel": "Expected output",
-            "exceptionLabel": "Exception handling",
-            "exception": "An unapproved recipient or exceeded budget stops the automatic path. Unknown results are investigated before retrying.",
-            "cta": "Co-design an Agent payment flow"
           }
         },
         {
@@ -263,16 +286,16 @@ const content = {
       "sections": []
     },
     "company": {
-      "title": "Build for the next generation of commerce. — AirDB",
-      "description": "AirDB explores financial infrastructure for the AI and Agent era. Cross-border trade is our starting point; a more connected digital economy is the long-term direction.",
-      "heading": "Build for the next generation of commerce.",
-      "intro": "AirDB explores financial infrastructure for the AI and Agent era. Cross-border trade is our starting point; a more connected digital economy is the long-term direction.",
+      "title": "About AirDB Hong Kong | AirDB Hong Kong",
+      "description": "AirDB Hong Kong is exploring digital renminbi (e-CNY) for online checkout and how AI agents could buy data or computing time within a budget you set.",
+      "heading": "About AirDB Hong Kong",
+      "intro": "AirDB Hong Kong is exploring digital renminbi (e-CNY) for online checkout and how AI agents could buy data or computing time within a budget you set.",
       "sections": [
         {
           "id": "story",
-          "title": "From trade to the Agent economy",
+          "title": "Who approves the payment?",
           "paragraphs": [
-            "We see cross-border trade as a concrete place to understand authorization, payment coordination and reconciliation. The same foundations may support software acting on behalf of people and organizations."
+            "At checkout, a customer confirms the merchant and amount. An agent needs permission in advance, including the service, recipient, spending limit and expiry. We study e-CNY as a possible payment channel and x402 as a way to request payment for an API. No connection between them is assumed."
           ]
         },
         {
@@ -293,7 +316,7 @@ const content = {
           "id": "contact",
           "title": "Choose a starting conversation.",
           "paragraphs": [
-            "For a trade workflow, share the order-to-payment handoffs and who approves them. For an Agent use case, share the paid service, authorization scope and expected result. Describe the process without sending live payment records or credentials."
+            "Tell us how approval and reconciliation work in your business. Please leave out credentials and transaction records."
           ]
         }
       ]

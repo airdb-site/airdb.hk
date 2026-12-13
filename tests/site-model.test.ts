@@ -34,10 +34,10 @@ test("empty development notice prevents publication", () => {
 
 test("an untranslated or incomplete case study prevents publication", () => {
   const missing = structuredClone(copy);
-  delete missing["zh-hant"].pages.solutions.sections[0].caseStudy;
+  delete missing["zh-hant"].pages.solutions.sections.find(s => s.id === "trade")!.caseStudy;
   assert.throws(() => validateCopy(missing), /trade.caseStudy/);
   const incomplete = structuredClone(copy);
-  incomplete["zh-hans"].pages.solutions.sections[1].caseStudy!.exception = "";
+  incomplete["zh-hans"].pages.solutions.sections.find(s => s.id === "agent")!.caseStudy!.exception = "";
   assert.throws(() => validateCopy(incomplete), /caseStudy.exception/);
 });
 
@@ -89,3 +89,17 @@ for (const [label, remove] of [
     assert.throws(() => validateCopy(value), /Missing content/);
   });
 }
+
+test("each locale includes online checkout, agent authorization and trade reconciliation", () => {
+  for (const t of Object.values(copy)) {
+    const cases = t.pages.solutions.sections.filter(s => s.caseStudy);
+    assert.deepEqual(cases.map(s => s.id), ["online", "agent", "trade"]);
+    for (const item of cases) {
+      assert.ok(item.paragraphs[1]);
+      assert.equal(item.bullets?.length, 5);
+    }
+  }
+  const incomplete = structuredClone(copy);
+  incomplete.en.pages.solutions.sections = incomplete.en.pages.solutions.sections.filter(s => s.id !== "online");
+  assert.throws(() => validateCopy(incomplete), /online.caseStudy/);
+});

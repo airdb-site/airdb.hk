@@ -934,3 +934,11 @@ h1, h2 { text-wrap: balance; }
   .hero .actions { gap: 12px; }
   .hero .actions a { justify-content: center; }
 }
+
+.case-study { scroll-margin-top: 76px; }
+@media (min-width: 961px) {
+  .audience-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
+}
+@media (max-width: 960px) {
+  .audience-grid { grid-template-columns: 1fr; gap: 26px; }
+}
