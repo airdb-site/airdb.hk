@@ -926,3 +926,11 @@ h1, h2 { text-wrap: balance; }
 .audience-grid .text-link{display:inline-block;margin-top:18px}
 @media(max-width:768px){.case-layout{grid-template-columns:1fr;gap:24px}.case-study{padding-block:36px}.case-outcome{padding:23px}}
 .closing-options{display:flex;flex-direction:column;align-items:flex-start;gap:12px;flex-shrink:0}.closing-options .button{white-space:normal}
+
+.hero h1 { text-wrap: balance; }
+.hero .lead { text-wrap: pretty; }
+.hero .actions a { min-height: 44px; }
+@media (max-width: 480px) {
+  .hero .actions { gap: 12px; }
+  .hero .actions a { justify-content: center; }
+}
